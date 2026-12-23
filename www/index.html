@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Playvia — Civic Learning Game &amp; Guide</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">P</div>
+        <div>
+          <h1>Playvia</h1>
+          <p class="subtitle">Civic Learning Game &amp; Citizen Guide</p>
+        </div>
+      </div>
+      <div class="score-pill" id="header-score">
+        <span class="score-label">Score</span>
+        <span class="score-value" id="total-score">0</span>
+      </div>
+    </header>
+
+    <nav class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-tab="practice" role="tab">Practice</button>
+      <button class="tab-btn" data-tab="guide" role="tab">Civic Guide</button>
+      <button class="tab-btn" data-tab="progress" role="tab">Progress</button>
+    </nav>
+
+    <main class="content">
+      <!-- PRACTICE TAB -->
+      <section id="tab-practice" class="tab-panel active">
+        <div class="card hero-card">
+          <div class="hero-top">
+            <span class="pill">Interactive Challenge</span>
+            <span class="streak-badge" id="streak-badge">Streak: 0</span>
+          </div>
+          <h2>Test Your Civic Knowledge</h2>
+          <p>Answer scenario-based questions on voting, local government, rights, and civic duties. Get immediate feedback and track your improvement.</p>
+          <div class="category-row" id="category-filters">
+            <button class="chip active" data-cat="all">All Topics</button>
+            <button class="chip" data-cat="voting">Voting &amp; Elections</button>
+            <button class="chip" data-cat="rights">Rights &amp; Duties</button>
+            <button class="chip" data-cat="local">Local Gov</button>
+          </div>
+        </div>
+
+        <div class="card quiz-card" id="quiz-card">
+          <div class="quiz-meta">
+            <span id="question-counter">Question 1 of 6</span>
+            <span class="topic-tag" id="question-topic">Voting &amp; Elections</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="quiz-progress-fill" style="width: 16%"></div>
+          </div>
+          <h3 id="question-text">Loading question...</h3>
+          <div class="options-list" id="options-list"></div>
+          <div class="feedback-box hidden" id="feedback-box">
+            <div class="feedback-title" id="feedback-title"></div>
+            <p id="feedback-text"></p>
+            <div class="next-step-tip" id="feedback-next-step"></div>
+          </div>
+          <div class="quiz-actions">
+            <button class="btn btn-primary hidden" id="next-btn">Next Challenge</button>
+            <button class="btn btn-secondary hidden" id="restart-btn">Play Again</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CIVIC GUIDE TAB -->
+      <section id="tab-guide" class="tab-panel">
+        <div class="card">
+          <h2>Focused Civic Guide</h2>
+          <p>Organized requirements, accurate details, and clear next-step guidance for active citizens.</p>
+        </div>
+
+        <div class="guide-list">
+          <article class="card guide-item">
+            <div class="guide-header">
+              <span class="guide-num">01</span>
+              <h3>Voter Registration &amp; Polling</h3>
+            </div>
+            <p><strong>Requirements:</strong> Valid government ID, proof of residence, and registration before your local deadline.</p>
+            <p><strong>Next Steps:</strong> Verify your registration status online, locate your assigned polling station, and review sample ballots ahead of election day.</p>
+          </article>
+
+          <article class="card guide-item">
+            <div class="guide-header">
+              <span class="guide-num">02</span>
+              <h3>Local Council &amp; Public Meetings</h3>
+            </div>
+            <p><strong>Requirements:</strong> Open to all residents; sign-up may be required for public comment slots.</p>
+            <p><strong>Next Steps:</strong> Check your city or municipal calendar, read the meeting agenda 48 hours prior, and submit written or oral feedback.</p>
+          </article>
+
+          <article class="card guide-item">
+            <div class="guide-header">
+              <span class="guide-num">03</span>
+              <h3>Civic Rights &amp; Responsibilities</h3>
+            </div>
+            <p><strong>Requirements:</strong> Understanding constitutional protections, jury service, and community participation.</p>
+            <p><strong>Next Steps:</strong> Know how to file a public records request, contact elected representatives, and participate in neighborhood boards.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- PROGRESS TAB -->
+      <section id="tab-progress" class="tab-panel">
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <span class="stat-label">Total Points</span>
+            <strong class="stat-value" id="stat-points">0</strong>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Accuracy</span>
+            <strong class="stat-value" id="stat-accuracy">0%</strong>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Completed</span>
+            <strong class="stat-value" id="stat-completed">0</strong>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Best Streak</span>
+            <strong class="stat-value" id="stat-streak">0</strong>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Recent Activity</h3>
+          <ul class="history-list" id="history-list">
+            <li class="empty-state">Complete a challenge in the Practice tab to see your improvement log.</li>
+          </ul>
+          <button class="btn btn-outline" id="reset-progress-btn">Reset Progress</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
